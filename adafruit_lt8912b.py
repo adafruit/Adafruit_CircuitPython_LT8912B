@@ -328,7 +328,8 @@ class LT8912B(mipidsi.Display):
         it False stops the audio and leaves the output in HDMI mode.
 
         Feed the bridge's BCK, LRC and DIN inputs with I2S audio, such as from
-        `audiobusio.I2SOut`. No MCLK is needed. The bridge plays only 48 kHz
+        `audiobusio.I2SOut` with ``slot_bits=32``. Some monitors play nothing
+        with the default 16-bit slots. No MCLK is needed. The bridge plays only 48 kHz
         audio, so convert MP3 and WAV files to 48 kHz first. Other rates are
         silent.
 
