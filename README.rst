@@ -149,8 +149,10 @@ when one is given and otherwise sends a software reset.
 
 Set ``audio_enabled`` to True to send I2S audio over HDMI. Wire the board's
 I2S output to the adapter's BCK, LRC and DIN pins and play 48 kHz audio with
-``audiobusio.I2SOut(..., slot_bits=32)``. Turn the adapter's DDC switch off, and use a monitor
-input with audio.
+``audiobusio.I2SOut(..., slot_bits=32)``. Some monitors play nothing with the
+default 16-bit slots, and ``slot_bits`` needs a CircuitPython build that
+includes adafruit/circuitpython#12056. Turn the adapter's DDC switch off, and
+use a monitor input with audio.
 
 EDID Timing
 ===========
