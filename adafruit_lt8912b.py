@@ -332,6 +332,10 @@ class LT8912B(mipidsi.Display):
         audio, so convert MP3 and WAV files to 48 kHz first. Other rates are
         silent.
 
+        Create the `audiobusio.I2SOut` with ``slot_bits=32``. Some monitors
+        play nothing with the default 16-bit slots. ``slot_bits`` needs a
+        CircuitPython build that includes adafruit/circuitpython#12056.
+
         Turn the adapter's DDC switch off. With it on, some monitors answer at
         the same I2C address as the bridge's audio registers. Use a monitor
         input with audio: DVI inputs carry no sound.

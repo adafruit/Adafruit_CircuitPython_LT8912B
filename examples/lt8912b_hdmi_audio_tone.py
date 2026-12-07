@@ -96,7 +96,8 @@ sine = array.array(
 )
 tone = audiocore.RawSample(sine, sample_rate=SAMPLE_RATE)
 
-audio = audiobusio.I2SOut(bit_clock=board.A0, word_select=board.A1, data=board.A2)
+# 32-bit slots: some monitors play nothing with the default 16-bit slots.
+audio = audiobusio.I2SOut(bit_clock=board.A0, word_select=board.A1, data=board.A2, slot_bits=32)
 audio.play(tone, loop=True)
 
 print("Color bars and a 440 Hz tone should now be playing.")
