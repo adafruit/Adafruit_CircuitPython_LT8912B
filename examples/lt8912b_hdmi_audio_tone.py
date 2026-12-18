@@ -14,6 +14,7 @@ The video timing is the 720p mode from ``lt8912b_720p.py``.
 
 import array
 import math
+import sys
 import time
 
 import audiobusio
@@ -23,11 +24,16 @@ import busio
 import displayio
 import framebufferio
 import mipidsi
+import supervisor
 import vectorio
 
 import adafruit_lt8912b
 
-displayio.release_displays()
+# Release any display and its resources kept from an earlier run.
+if sys.implementation.version[0] < 11:
+    displayio.release_displays()
+elif supervisor.runtime.display:
+    supervisor.runtime.display.deinit()
 
 # Set this to the bridge's reset pin, or None if it is not connected.
 RESET_PIN = getattr(board, "DSI_RESET", None)
@@ -64,6 +70,9 @@ bridge = adafruit_lt8912b.LT8912B(
     aspect_ratio=2,  # 16:9
 )
 display = framebufferio.FramebufferDisplay(bridge, auto_refresh=True)
+# Show the REPL and errors on this display.
+if sys.implementation.version[0] >= 11:
+    supervisor.runtime.display = display
 
 # Draw eight vertical color bars.
 colors = (0xFFFFFF, 0xFFFF00, 0x00FFFF, 0x00FF00, 0xFF00FF, 0xFF0000, 0x0000FF, 0x000000)
