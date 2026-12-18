@@ -16,6 +16,7 @@ ESP32-P4's 1.5 Gbps per-lane limit.
 See ``lt8912b_720p.py`` for the 720p60 alternative.
 """
 
+import sys
 import time
 
 import board
@@ -23,11 +24,16 @@ import busio
 import displayio
 import framebufferio
 import mipidsi
+import supervisor
 import vectorio
 
 import adafruit_lt8912b
 
-displayio.release_displays()
+# Release any display and its resources kept from an earlier run.
+if sys.implementation.version[0] < 11:
+    displayio.release_displays()
+elif supervisor.runtime.display:
+    supervisor.runtime.display.deinit()
 
 # Set this to the bridge's reset pin, or None if it is not connected.
 RESET_PIN = getattr(board, "DSI_RESET", None)
@@ -81,6 +87,9 @@ bridge = adafruit_lt8912b.LT8912B(
 )
 
 display = framebufferio.FramebufferDisplay(bridge, auto_refresh=True)
+# Show the REPL and errors on this display.
+if sys.implementation.version[0] >= 11:
+    supervisor.runtime.display = display
 
 # Draw eight vertical color bars on the HDMI/DVI output.
 palette = displayio.Palette(8)
